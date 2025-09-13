@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}{{ poll.question }}{% endblock %}
+
+{% block content %}
+<h2>{{ poll.question }}</h2>
+
+{% if user.is_authenticated %}
+    {% if user_vote %}
+        <p><strong>You voted for:</strong> {{ user_vote.choice.text }}</p>
+        <a href="{% url 'polls:results' poll.id %}">View Results</a>
+    {% else %}
+        <form action="{% url 'polls:vote' poll.id %}" method="post">
+            {% csrf_token %}
+            {% for choice in poll.choices.all %}
+                <div>
+                    <input type="radio" name="choice" id="choice{{ forloop.counter }}" value="{{ choice.id }}">
+                    <label for="choice{{ forloop.counter }}">{{ choice.text }}</label>
+                </div>
+            {% endfor %}
+            <button type="submit">Vote</button>
+        </form>
+    {% endif %}
+{% else %}
+    <p>You must <a href="{% url 'login' %}">login</a> to vote.</p>
+{% endif %}
+
+{% if error_message %}
+    <p style="color:red;">{{ error_message }}</p>
+{% endif %}
+{% endblock %}

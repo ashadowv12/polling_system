@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Polls App{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href="{% url 'polls:poll_list' %}">Home</a></li>
+                <li><a href="{% url 'polls:register' %}">Register</a></li>
+                <li><a href="{% url 'polls:login' %}">Login</a></li>
+                <li><a href="{% url 'polls:logout' %}">Logout</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Polls App</p>
+    </footer>
+</body>
+</html>

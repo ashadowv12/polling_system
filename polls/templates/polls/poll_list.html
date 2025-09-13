@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Polls List{% endblock %}
+
+{% block content %}
+<h1>Available Polls</h1>
+
+<ul class="poll-list">
+    {% for poll in polls %}
+        <li>
+            <a href="{% url 'polls:poll_detail' poll.id %}">{{ poll.question }}</a>
+            <span class="poll-date">({{ poll.pub_date|date:"M d, Y" }})</span>
+        </li>
+    {% empty %}
+        <li>No polls are available.</li>
+    {% endfor %}
+</ul>
+{% endblock %}
